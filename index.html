@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Vein Esports - Where Gaming Meets Glory</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --main-pink: #FFBDBD;
+            --main-black: #000000;
+            --accent-colour: #5D8AA8;
+            --neon-blue: #00f3ff;
+            --neon-purple: #b967ff;
+            --dark-bg: #0a0a0a;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background-color: var(--dark-bg);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        .navbar-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0.9)),
+                url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 180px 0 120px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 65%, rgba(255, 189, 189, 0.1) 75%, rgba(93, 138, 168, 0.2) 85%, transparent 95%),
+                linear-gradient(-45deg, transparent 65%, rgba(0, 243, 255, 0.1) 75%, rgba(185, 103, 255, 0.2) 85%, transparent 95%);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes gridMove {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 50px 50px;
+            }
+        }
+
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+        }
+
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -2px 0 var(--neon-blue);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -2px 0 var(--neon-purple);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% {
+                clip: rect(42px, 9999px, 44px, 0);
+            }
+
+            5% {
+                clip: rect(12px, 9999px, 59px, 0);
+            }
+
+            10% {
+                clip: rect(48px, 9999px, 29px, 0);
+            }
+
+            15% {
+                clip: rect(42px, 9999px, 73px, 0);
+            }
+
+            20% {
+                clip: rect(63px, 9999px, 27px, 0);
+            }
+
+            25% {
+                clip: rect(34px, 9999px, 55px, 0);
+            }
+
+            30% {
+                clip: rect(86px, 9999px, 73px, 0);
+            }
+
+            35% {
+                clip: rect(20px, 9999px, 20px, 0);
+            }
+
+            40% {
+                clip: rect(26px, 9999px, 60px, 0);
+            }
+
+            45% {
+                clip: rect(25px, 9999px, 66px, 0);
+            }
+
+            50% {
+                clip: rect(57px, 9999px, 98px, 0);
+            }
+
+            55% {
+                clip: rect(5px, 9999px, 46px, 0);
+            }
+
+            60% {
+                clip: rect(82px, 9999px, 31px, 0);
+            }
+
+            65% {
+                clip: rect(54px, 9999px, 27px, 0);
+            }
+
+            70% {
+                clip: rect(28px, 9999px, 99px, 0);
+            }
+
+            75% {
+                clip: rect(45px, 9999px, 69px, 0);
+            }
+
+            80% {
+                clip: rect(23px, 9999px, 85px, 0);
+            }
+
+            85% {
+                clip: rect(54px, 9999px, 84px, 0);
+            }
+
+            90% {
+                clip: rect(45px, 9999px, 47px, 0);
+            }
+
+            95% {
+                clip: rect(37px, 9999px, 20px, 0);
+            }
+
+            100% {
+                clip: rect(4px, 9999px, 91px, 0);
+            }
+        }
+
+        @keyframes glitch-anim2 {
+            0% {
+                clip: rect(65px, 9999px, 100px, 0);
+            }
+
+            5% {
+                clip: rect(52px, 9999px, 74px, 0);
+            }
+
+            10% {
+                clip: rect(79px, 9999px, 85px, 0);
+            }
+
+            15% {
+                clip: rect(75px, 9999px, 5px, 0);
+            }
+
+            20% {
+                clip: rect(67px, 9999px, 61px, 0);
+            }
+
+            25% {
+                clip: rect(14px, 9999px, 79px, 0);
+            }
+
+            30% {
+                clip: rect(1px, 9999px, 66px, 0);
+            }
+
+            35% {
+                clip: rect(86px, 9999px, 30px, 0);
+            }
+
+            40% {
+                clip: rect(23px, 9999px, 98px, 0);
+            }
+
+            45% {
+                clip: rect(85px, 9999px, 72px, 0);
+            }
+
+            50% {
+                clip: rect(71px, 9999px, 75px, 0);
+            }
+
+            55% {
+                clip: rect(2px, 9999px, 48px, 0);
+            }
+
+            60% {
+                clip: rect(30px, 9999px, 16px, 0);
+            }
+
+            65% {
+                clip: rect(59px, 9999px, 50px, 0);
+            }
+
+            70% {
+                clip: rect(41px, 9999px, 62px, 0);
+            }
+
+            75% {
+                clip: rect(2px, 9999px, 82px, 0);
+            }
+
+            80% {
+                clip: rect(47px, 9999px, 73px, 0);
+            }
+
+            85% {
+                clip: rect(3px, 9999px, 27px, 0);
+            }
+
+            90% {
+                clip: rect(26px, 9999px, 55px, 0);
+            }
+
+            95% {
+                clip: rect(42px, 9999px, 97px, 0);
+            }
+
+            100% {
+                clip: rect(38px, 9999px, 49px, 0);
+            }
+        }
+
+        .accent-text {
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.7);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--main-pink), var(--neon-purple));
+            color: var(--main-black);
+            border: none;
+            font-weight: bold;
+            padding: 14px 35px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--neon-blue), var(--accent-colour));
+            z-index: -1;
+            transition: opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .btn-primary:hover::before {
+            opacity: 1;
+        }
+
+        .btn-primary:hover {
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 243, 255, 0.4);
+        }
+
+        .section-title {
+            position: relative;
+            margin-bottom: 60px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--main-pink), var(--neon-blue));
+            border-radius: 2px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            height: 100%;
+            background: rgba(30, 30, 30, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 243, 255, 0.3);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--main-pink), var(--neon-purple));
+            color: var(--main-black);
+            font-weight: bold;
+            padding: 15px;
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-img-top {
+            transform: scale(1.1);
+        }
+
+        .badge-accent {
+            background: linear-gradient(135deg, var(--neon-blue), var(--accent-colour));
+            color: white;
+            border-radius: 20px;
+            padding: 5px 15px;
+            font-weight: 600;
+        }
+
+        .carousel-item {
+            height: 450px;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .carousel-item img {
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7);
+        }
+
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 10px;
+            padding: 25px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, var(--main-black), #1a1a2e);
+            color: white;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 243, 255, 0.1) 0%, transparent 70%);
+            animation: pulse 8s infinite linear;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .form-control {
+            border-radius: 30px;
+            padding: 15px 25px;
+            border: 2px solid var(--main-pink);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            backdrop-filter: blur(5px);
+        }
+
+        .form-control:focus {
+            box-shadow: 0 0 0 0.25rem rgba(255, 189, 189, 0.25);
+            border-color: var(--neon-blue);
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        footer {
+            background: linear-gradient(to top, #000, #1a1a2e);
+            color: white;
+            padding: 70px 0 20px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--main-pink), var(--neon-blue), var(--neon-purple));
+        }
+
+        .social-icons a {
+            color: var(--main-pink);
+            font-size: 24px;
+            margin: 0 15px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .social-icons a:hover {
+            color: var(--neon-blue);
+            transform: translateY(-5px) scale(1.2);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.7);
+        }
+
+        .navbar {
+            background-color: rgba(10, 10, 10, 0.9);
+            padding: 20px 0;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(0, 0, 0, 0.95);
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar-brand {
+            color: var(--main-pink) !important;
+            font-weight: bold;
+            font-size: 28px;
+            text-shadow: 0 0 10px rgba(255, 189, 189, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            position: relative;
+            font-family: 'Exo 2', sans-serif;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--main-pink), var(--neon-blue));
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--main-pink) !important;
+        }
+
+        .accent-border {
+            border-left: 4px solid var(--neon-blue);
+            padding-left: 20px;
+            box-shadow: -5px 0 15px rgba(0, 243, 255, 0.2);
+        }
+
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .hologram-effect {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hologram-effect::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 20%;
+            height: 200%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transform: rotate(30deg);
+            animation: hologram 5s infinite linear;
+        }
+
+        @keyframes hologram {
+            0% {
+                left: -60%;
+            }
+
+            100% {
+                left: 120%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 150px 0 100px;
+            }
+
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+
+            .card {
+                margin-bottom: 30px;
+            }
+        }
+
+        .particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">NEXUS VEIN</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">ABOUT</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#teams">TEAMS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#events">EVENTS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#join">JOIN</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">CONTACT</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center">
+        <div class="container content-wrapper">
+            <h1 class="display-3 fw-bold mb-4 glitch-text" data-text="NEXUS VEIN ESPORTS">NEXUS VEIN ESPORTS</h1>
+            <p class="lead mb-4 fs-3">WHERE <span class="accent-text">GAMING</span> MEETS <span
+                    class="accent-text">GLORY</span></p>
+            <p class="mb-5">The future of competitive gaming starts here. Join the revolution.</p>
+            <a href="#join" class="btn btn-primary btn-lg floating-element">JOIN THE LEGACY</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <div class="hologram-effect rounded overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1587202372634-32705e3bf49c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80"
+                            alt="Nexus Vein Esports Team" class="img-fluid rounded shadow">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h2 class="section-title text-start">WHO WE ARE</h2>
+                    <p class="lead accent-border">Nexus Vein Esports is a premier competitive gaming organization
+                        dedicated to excellence in esports. Founded by passionate gamers, we strive to create a
+                        community where talent meets opportunity.</p>
+                    <p>Our mission is to foster competitive gaming talent while promoting sportsmanship, teamwork, and
+                        dedication. We compete at the highest levels across multiple gaming titles while building a
+                        supportive community for gamers of all skill levels.</p>
+                    <p>With professional coaching, state-of-the-art facilities, and a commitment to player development,
+                        Nexus Vein is more than just a team - we're a family united by our love for competitive gaming.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teams Section -->
+    <section id="teams" class="py-5 bg-dark">
+        <div class="container">
+            <h2 class="section-title">OUR TEAMS</h2>
+            <div class="row g-4">
+                <!-- Team 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card floating-element">
+                        <div class="card-header">VALORANT</div>
+                        <img src="https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80"
+                            class="card-img-top" alt="Valorant Team">
+                        <div class="card-body">
+                            <h5 class="card-title">NEXUS VIPERS</h5>
+                            <p class="card-text">Our elite Valorant squad competing in regional tournaments with sights
+                                set on international competitions.</p>
+                            <span class="badge badge-accent bg-accent">RANK: DIAMOND+</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Team 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card floating-element" style="animation-delay: 0.2s;">
+                        <div class="card-header">LEAGUE OF LEGENDS</div>
+                        <img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80"
+                            class="card-img-top" alt="League of Legends Team">
+                        <div class="card-body">
+                            <h5 class="card-title">NEXUS TITANS</h5>
+                            <p class="card-text">Competing in the amateur circuit with plans to enter the professional
+                                scene within the year.</p>
+                            <span class="badge badge-accent bg-accent">RANK: PLATINUM+</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Team 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card floating-element" style="animation-delay: 0.4s;">
+                        <div class="card-header">COUNTER-STRIKE 2</div>
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80"
+                            class="card-img-top" alt="CS:GO Team">
+                        <div class="card-body">
+                            <h5 class="card-title">NEXUS SNIPERS</h5>
+                            <p class="card-text">Tactical excellence defines our CS2 team, known for precise execution
+                                and strategic gameplay.</p>
+                            <span class="badge badge-accent bg-accent">RANK: GLOBAL ELITE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="py-5">
+        <div class="container">
+            <h2 class="section-title">EVENTS & HIGHLIGHTS</h2>
+            <div id="eventsCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#eventsCarousel" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#eventsCarousel" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#eventsCarousel" data-bs-slide-to="2"></button>
+                </div>
+                <div class="carousel-inner rounded">
+                    <div class="carousel-item active">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1771&q=80"
+                            class="d-block w-100" alt="Tournament Win">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>CHAMPIONSHIP VICTORY</h5>
+                            <p>Our Valorant team clinched first place at the Regional Esports Championship 2025</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://images.unsplash.com/photo-1542751110-97427bbecf20?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1776&q=80"
+                            class="d-block w-100" alt="Upcoming Tournament">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>UPCOMING TOURNAMENT</h5>
+                            <p>Nexus Vein Esports to compete in the National Gaming League Finals next month</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80"
+                            class="d-block w-100" alt="Team Training">
+                        <div class="carousel-caption d-none d-md-block">
+                            <h5>INTENSIVE TRAINING</h5>
+                            <p>Our teams undergo rigorous training sessions to maintain competitive edge</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#eventsCarousel"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#eventsCarousel"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join CTA Section -->
+    <section id="join" class="cta-section text-center">
+        <div class="container content-wrapper">
+            <h2 class="mb-4">BECOME PART OF NEXUS VEIN</h2>
+            <p class="lead mb-5">Join our growing community of competitive gamers and esports enthusiasts</p>
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <form>
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Enter your email" aria-label="Email">
+                            <button class="btn btn-primary" type="submit">APPLY NOW</button>
+                        </div>
+                    </form>
+                    <p class="small">By submitting, you agree to receive updates from Nexus Vein Esports</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h4 class="mb-4">NEXUS VEIN ESPORTS</h4>
+                    <p>WHERE GAMING MEETS GLORY</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitch"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <h4 class="mb-4">CONTACT INFO</h4>
+                    <p><i class="fas fa-envelope me-2"></i> info@nexusveinesports.com</p>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> Gaming Hub, Esports Avenue</p>
+                </div>
+                <div class="col-md-4">
+                    <h4 class="mb-4">QUICK LINKS</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="#about" class="text-decoration-none text-white">About Us</a></li>
+                        <li><a href="#teams" class="text-decoration-none text-white">Our Teams</a></li>
+                        <li><a href="#events" class="text-decoration-none text-white">Events</a></li>
+                        <li><a href="#join" class="text-decoration-none text-white">Join Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-5 mb-4">
+            <div class="text-center">
+                <p>&copy; 2025 Nexus Vein Esports. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 50) {
+                document.querySelector('.navbar').classList.add('scrolled');
+            } else {
+                document.querySelector('.navbar').classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add floating animation to multiple elements
+        document.querySelectorAll('.floating-element').forEach((element, index) => {
+            element.style.animationDelay = `${index * 0.2}s`;
+        });
+    </script>
+</body>
+
+</html>
